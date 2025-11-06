@@ -1,0 +1,21 @@
+services:
+- type: web
+name: portico-twilio-proxy
+env: node
+plan: free
+region: ohio
+buildCommand: "npm install"
+startCommand: "node server.js"
+envVars:
+- key: TWILIO_SID
+sync: false
+- key: TWILIO_TOKEN
+sync: false
+- key: TWILIO_NUMBER
+value: "+18335455342"
+- key: ORIGINS
+value: "https://patsymetcalf.com,https://portico.patsymetcalf.com"
+- key: API_KEY
+sync: false
+- key: TWILIO_NOTIFY_TO
+sync: false
